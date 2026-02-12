@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ana, el amor de mi vida</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Playfair Display', serif;
+      background: radial-gradient(circle at top, #b87df9, #8d29ff);
+      color:#f5f5f5;
+      overflow-x:hidden;
+    }
+
+    /* Fondo con brillo suave */
+    body::before{
+      content:"";
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212,163,115,0.18), transparent 60%),
+        radial-gradient(circle at 80% 60%, rgba(255,215,140,0.12), transparent 70%);
+      z-index:-2;
+    }
+
+    /* Estrellas suaves */
+    body::after{
+      content:"";
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity:0.25;
+      z-index:-1;
+    }
+
+    section{
+      max-width:1100px;
+      margin:auto;
+      padding:80px 20px;
+      text-align:center;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:40px 20px;
+    }
+
+    .hero h1{
+      font-family:'Great Vibes', cursive;
+      font-size:80px;
+      color:#e6c28a;
+      text-shadow: 0 0 18px rgba(230,194,138,0.3);
+      animation: fadeDown 2s ease forwards;
+    }
+
+    .hero p{
+      margin-top:18px;
+      font-size:18px;
+      opacity:0;
+      letter-spacing:1px;
+      color:#d9d9d9;
+      animation: fadeUp 2s ease forwards;
+      animation-delay:0.8s;
+    }
+
+    .hero button{
+      margin-top:60px;
+      padding:14px 38px;
+      border:none;
+      border-radius:40px;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:600;
+      letter-spacing:1px;
+      background: linear-gradient(45deg, #d4a373, #f0d29d);
+      color:#0b0f1a;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+      opacity:0;
+      animation: fadeUp 2s ease forwards;
+      animation-delay:1.5s;
+    }
+
+    .hero button:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.7);
+    }
+
+    /* Tarjeta elegante */
+    .card{
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius:22px;
+      padding:45px 35px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      backdrop-filter: blur(10px);
+      text-align:left;
+      margin-top:40px;
+    }
+
+    .hidden-card{
+  display:none;
+  margin-top:40px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius:22px;
+  padding:45px 35px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+  backdrop-filter: blur(12px);
+  text-align:left;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.hidden-card h2{
+  font-size:30px;
+  color:#f0d29d;
+  margin-bottom:18px;
+  text-align:center;
+}
+
+.hidden-card p{
+  font-size:18px;
+  line-height:1.9;
+  color:#eaeaea;
+}
+
+    .card h2{
+      font-size:30px;
+      color:#f0d29d;
+      margin-bottom:18px;
+      text-align:center;
+    }
+
+    .card p{
+      font-size:18px;
+      line-height:1.9;
+      color:#eaeaea;
+    }
+
+    /* GALERÍA 9 IMÁGENES */
+    .gallery-title{
+      font-size:34px;
+      color:#f0d29d;
+      margin-bottom:25px;
+      text-align:center;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:18px;
+      margin-top:30px;
+    }
+
+    .photo{
+      border-radius:18px;
+      overflow:hidden;
+      position:relative;
+      cursor:pointer;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform: scale(1.05);
+      transition: transform 0.5s ease;
+    }
+
+    .photo:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 18px 55px rgba(0,0,0,0.75);
+    }
+
+    .photo:hover img{
+      transform: scale(1.15);
+    }
+
+    /* Overlay */
+    .photo::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+      opacity:0;
+      transition: opacity 0.4s ease;
+    }
+
+    .photo:hover::after{
+      opacity:1;
+    }
+
+    /* SECCIÓN DETALLES */
+    .details-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:20px;
+      margin-top:35px;
+    }
+
+    .detail-box{
+      padding:25px;
+      border-radius:18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+      text-align:center;
+      transition: transform 0.35s ease;
+    }
+
+    .detail-box:hover{
+      transform: translateY(-6px);
+    }
+
+    .detail-box h3{
+      font-size:20px;
+      color:#f0d29d;
+      margin-bottom:10px;
+    }
+
+    .detail-box p{
+      font-size:16px;
+      color:#d9d9d9;
+      line-height:1.7;
+    }
+
+    /* PROMESA */
+    .promise{
+      text-align:center;
+      font-size:26px;
+      font-style:italic;
+      color:#f5f5f5;
+      margin-top:40px;
+      line-height:1.9;
+    }
+
+    .promise span{
+      display:block;
+      margin-top:12px;
+      font-size:40px;
+      color:#f0d29d;
+      font-family:'Great Vibes', cursive;
+    }
+
+    /* MODAL */
+    .modal{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background: rgba(0,0,0,0.85);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:999;
+      padding:20px;
+    }
+
+    .modal img{
+      max-width:90%;
+      max-height:85vh;
+      border-radius:20px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+      border: 2px solid rgba(240,210,157,0.35);
+    }
+
+    .close{
+      position:absolute;
+      top:25px;
+      right:25px;
+      font-size:38px;
+      color:#f0d29d;
+      cursor:pointer;
+      font-weight:bold;
+      transition: transform 0.2s ease;
+    }
+
+    .close:hover{
+      transform: scale(1.15);
+    }
+
+    /* FOOTER */
+    footer{
+      padding:40px 20px;
+      text-align:center;
+      color:#bfbfbf;
+      font-size:18px;
+      opacity:0.9;
+    }
+
+    footer strong{
+      color:#f0d29d;
+    }
+
+    /* Animaciones */
+    @keyframes fadeUp{
+      from{opacity:0; transform:translateY(30px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    @keyframes fadeDown{
+      from{opacity:0; transform:translateY(-30px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    /* Responsive */
+    @media(max-width:850px){
+      .gallery{
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero h1{
+        font-size:60px;
+      }
+    }
+
+    @media(max-width:550px){
+      .gallery{
+        grid-template-columns: 1fr;
+      }
+      .hero h1{
+        font-size:48px;
+      }
+      .card{
+        padding:30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- AUDIO -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="Disfruto - Carla Morrison.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Ana, mi amor eterno</h1>
+    <p>Desde el 08 de octubre del 2022 · Y todavía me sigues enamorando</p>
+    <button onclick="scrollToContent()">Entrar a nuestros recuerdos</button>
+  </section>
+
+  <!-- HISTORIA -->
+  <section id="content">
+    <div class="card">
+      <h2>Nuestra historia</h2>
+      <p>
+  Ana… mi amor, mi vida, mi todo.<br><br>
+
+  Nuestra historia comenzó el <strong>08 de octubre del 2022</strong>, en el gym…<br>
+        y aunque tal vez para el mundo fue un día normal, para mí fue el inicio de algo que cambió mi vida.<br><br>
+
+        No fue solo verte… fue sentirte.<br>
+        Fue como si mi corazón entendiera en silencio que ahí estabas tú… justo donde tenías que estar.<br><br>
+
+        Me enamoré sin apuro, sin ruido, sin explicaciones…<br>
+        porque contigo todo se siente natural, como si el amor fuera algo simple y verdadero.<br><br>
+
+        Y todavía recuerdo tus <strong>rizos dorados</strong>, tus risitos rubios…<br>
+        como si tu cabello guardara la luz que tú siempre llevas dentro.<br><br>
+
+        Desde ese día, Ana, yo no solo te elegí…<br>
+        yo empecé a disfrutar la vida contigo, incluso antes de saber lo que venía.
+</p>
+
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section>
+    <h2 class="gallery-title">Nuestros momentos favoritos y Lo que somos tú y yo</h2>
+
+    <div class="gallery">
+      <div class="photo" onclick="showCard(1)"><img src="foto1.jpeg" alt="foto 1"></div>
+  <div class="photo" onclick="showCard(2)"><img src="foto2.jpeg" alt="foto 2"></div>
+  <div class="photo" onclick="showCard(3)"><img src="foto3.jpeg" alt="foto 3"></div>
+  <div class="photo" onclick="showCard(4)"><img src="foto4.jpeg" alt="foto 4"></div>
+  <div class="photo" onclick="showCard(5)"><img src="foto5.jpeg" alt="foto 5"></div>
+  <div class="photo" onclick="showCard(6)"><img src="foto6.jpeg" alt="foto 6"></div>
+  <div class="photo" onclick="showCard(7)"><img src="foto7.jpeg" alt="foto 7"></div>
+  <div class="photo" onclick="showCard(8)"><img src="foto8.jpeg" alt="foto 8"></div>
+  <div class="photo" onclick="showCard(9)"><img src="foto9.jpeg" alt="foto 9"></div>
+</div>
+
+<!-- CARDS OCULTAS DE CADA FOTO -->
+<div class="hidden-card" id="card1">
+  <h2>Canción</h2>
+  <p><strong>“Disfruto”</strong> de Carla Morrison.  
+    Porque esa canción me recuerda exactamente lo que tú eres para mí:<br>
+            un amor que se vive con calma… pero se siente con intensidad.
+  </p>
+</div>
+
+<div class="hidden-card" id="card2">
+  <h2>Detalles</h2>
+  <p>
+    A mí me encanta darte detallitos…<br>
+    flores, rosas, pero sobre todo, girasoles…<br><br>
+    porque tú eres igual que ellos…  
+    brillan sin esfuerzo, transmiten vida, y donde tú llegas todo se siente mejor.
+  </p>
+</div>
+
+<div class="hidden-card" id="card3">
+  <h2>Sushi y Refresco rojo</h2>
+  <p>
+    Que puedo decir sobre el Sushi? porque contigo cualquier comida se convierte en un momento especial.  
+    Si estoy a tu lado, todo sabe mejor.<br>
+    Y sobre el refresco rojo… porque así como esa bebida nunca falta,  
+    tú tampoco puedes faltar en mi vida.<br>
+  </p>
+</div>
+
+<div class="hidden-card" id="card4">
+  <h2>Mensajes de buenos días / buenas noches</h2>
+  <p>
+    Porque pensar en ti desde que despierto hasta que me acuesto me hace sonreír siempre.<br><br>
+    Sin darte los buenos días no puedo empezar el día con un buen pie,<br>
+    y sin desearte buenas noches no puedo dormir tranquilo.<br><br>
+    Tú eres mi rutina favorita, mi reina.
+  </p>
+</div>
+
+<div class="hidden-card" id="card5">
+  <h2>Tu risa</h2>
+  <p>
+    Porque escuchar tu risa me alegra el día y me recuerda que contigo todo es más fácil.<br><br>
+    Hacerte sonreír es de mis cosas favoritas en esta vida,<br>
+    y no puedo dejar de intentarlo.<br><br>
+    Tu sonrisa es mi debilidad.
+  </p>
+</div>
+
+<div class="hidden-card" id="card6">
+  <h2>Gym</h2>
+  <p>
+    Hacer ejercicio juntos fue más que solo entrenar; fue donde te conocí y donde hemos compartido algunos de los mejores momentos juntos.<br><br>
+    Cada rutina, cada risa y cada pequeño logro a tu lado se vuelve especial.<br><br>
+    Contigo, hasta sudar se siente divertido, y cada vez que estamos juntos en el gym me doy cuenta de lo afortunado que soy de tenerte en mi vida, mi reina.
+  </p>
+</div>
+
+<div class="hidden-card" id="card7">
+  <h2>Lo que amo de ti</h2>
+          <p> Amo tu sonrisa, tu mirada, tu forma de pensar…<br>
+            amo cómo me cuidas, cómo me entiendes, cómo me haces sentir amado.<br><br>
+            Contigo aprendí que el amor no se grita… se demuestra.
+  </p>
+</div>
+
+<div class="hidden-card" id="card8">
+  <h2>Plan perfecto</h2>
+          <p>Ver películas o series contigo…<br>  
+    porque no se trata de lo que hagamos, se trata de que sea contigo!
+  </p>
+</div>
+
+<div class="hidden-card" id="card9">
+  <h2>Para siempre</h2>
+  <p>
+    Ay mi Anita, yo no sé qué hice para merecerte…<br><br>
+    pero sí sé algo:<br>
+    <strong>no quiero una vida donde tú no estés.</strong><br><br>
+    Porque tú eres mi amor más bonito, mi historia favorita, y mi futuro.
+  </p>
+</div>
+
+  </section>
+
+  <!-- PROMESA -->
+<section>
+  <div class="card">
+    <p class="promise">
+      Ana… tú eres la definición de todo lo que yo soñaba sin saber que existía.<br><br>
+
+      Tú eres inteligente, hermosa, fuerte…  
+      pero lo que más amo de ti es tu corazón, porque tú amas de verdad y ese tipo de amor que se siente como hogar.<br><br>
+
+      Tú me cuidas como nadie… me proteges, me aconsejas, me entiendes,  
+      y siempre te preocupas primero por mí… después por nosotros… y al final por ti, incluso cuando tú también mereces descanso.<br><br>
+
+      Y yo… yo soy todo lo contrario, yo te miro y solo pienso que quiero verte feliz.<br>
+      Yo pienso primero en ti… luego en nosotros… y casi nunca en mí. Porque quiero darte paz, detalles, abrazos… y una vida bonita.<br><br>
+
+      Porque contigo baby no se trata solo de amar…<br>
+      se trata de disfrutar cada instante, cada beso, cada mirada, cada silencio.<br><br>
+
+      Te juro que no existe razón para dejarte de amar…  
+      porque contigo aprendí lo que significa estar en paz, aunque el mundo esté en caos.<br><br>
+
+      <span>Y yo te disfruto, con todo mi corazón mi reina.</span>
+    </p>
+  </div>
+</section>
+
+
+  <!-- FINAL -->
+  <section>
+    <div class="card">
+      <h2>Por siempre, mi amor</h2>
+      <p style="text-align:center;">
+        Mi reina, tú eres lo más bonito que me ha pasado en la vida.<br>
+         Me enamora tu sonrisa, me enamora tu cabello,  
+  me enamora tu forma de pensar y hasta tu manera de hablar.<br><br>
+
+  Me enamora cómo me miras…  
+  como si yo fuera lo más importante del mundo para ti.<br><br>
+
+  Amo cómo me abrazas, amo cómo me besas…  
+  amo sentir tu piel cerca de la mía y saber que ahí es donde pertenezco.<br><br>
+
+  Ayoñarte es de mis cosas favoritas…  
+  porque contigo me siento en casa y la vida se siente ligera, tranquila, hermosa y en paz.<br><br>
+
+  Y aunque pasen los años…<br>
+    yo quiero seguir disfrutando de ti, de nosotros, de todo lo que somos.<br><br>
+
+  Porque tú no eres un capítulo, Ana…  
+  tú eres mi historia completa, mi lugar favorito en el mundo.<br><br>
+
+  <strong>Te amo, y te disfruto con el alma mi negra.</strong><br>
+  Y no hay distancia, ni tiempo, ni nada en este mundo que cambie eso. 
+        porque nací para amarte.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    Hecho con amor para <strong>Ana</strong><br>
+    Desde el 08 de octubre del 2022 · Para siempre
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+    <span class="close" id="closeModal">&times;</span>
+<img id="modalImg" src="about:blank" alt="Imagen ampliada">
+  </div>
+
+  <script>
+    // Scroll
+    function scrollToContent(){
+      document.getElementById("content").scrollIntoView({behavior:"smooth"});
+    }
+
+    // Música volumen
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.35;
+
+    // Modal galería
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const closeModal = document.getElementById("closeModal");
+
+    document.querySelectorAll(".photo img").forEach(img => {
+      img.addEventListener("click", () => {
+        modal.style.display = "flex";
+        modalImg.src = img.src;
+      });
+    });
+
+    closeModal.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    modal.addEventListener("click", (e) => {
+      if(e.target === modal){
+        modal.style.display = "none";
+      }
+    });
+
+    // Fix autoplay (por si el navegador bloquea)
+    window.addEventListener("click", () => {
+      if(music.paused){
+        music.play();
+      }
+    });
+
+    function showCard(cardNumber){
+  // Ocultar todas las cards
+  document.querySelectorAll(".hidden-card").forEach(card => {
+    card.style.display = "none";
+  });
+
+  // Mostrar la card seleccionada
+  const selected = document.getElementById("card" + cardNumber);
+  selected.style.display = "block";
+
+  // Scroll hacia la card
+  selected.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+  </script>
+
+</body>
+</html>
